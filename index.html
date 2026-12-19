@@ -23,6 +23,9 @@
     <meta property="og:url" content="https://crisvidalcrochet.com.br/" />
     <meta property="og:site_name" content="Cris Vidal Crochê" />
 
+    <meta property="og:image" content="https://crisvidalcrochet.com.br/colecao/celeste.webp" />
+    <meta property="og:image:alt" content="Bolsa Celeste em crochê azul com alça caramelo" />
+    <meta name="twitter:image" content="https://crisvidalcrochet.com.br/colecao/celeste.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cris Vidal Crochê | Arte feita com a mão" />
     <meta
@@ -63,6 +66,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 88px;
         }
 
         body {
@@ -273,7 +277,7 @@
         .hero {
             position: relative;
             overflow: hidden;
-            padding: clamp(4.5rem, 10vw, 8rem) 0 clamp(4rem, 8vw, 7rem);
+            padding: clamp(2rem, 5vw, 4.5rem) 0;
         }
 
         .hero::after {
@@ -312,7 +316,7 @@
         .hero h1 {
             max-width: 780px;
             margin-bottom: 1.5rem;
-            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-size: clamp(3.3rem, 6.25vw, 5.6rem);
             letter-spacing: -0.035em;
         }
 
@@ -334,49 +338,35 @@
             gap: 0.85rem;
         }
 
-        .hero-signature {
-            position: relative;
-            min-height: 360px;
-            display: grid;
-            place-items: center;
+        .hero-piece {
+            display: block;
+            width: min(100%, 470px);
+            margin-inline: auto;
+            padding: 0.7rem;
+            text-decoration: none;
+            background: var(--paper);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--line);
         }
 
-        .signature-card {
-            position: relative;
-            width: min(100%, 390px);
-            padding: clamp(2rem, 4vw, 3.3rem);
-            border: 1px solid rgba(44, 26, 17, 0.12);
-            border-radius: 45% 45% 12px 12px / 30% 30% 12px 12px;
-            background:
-                linear-gradient(145deg, rgba(255,255,255,0.86), rgba(241,232,220,0.72));
-            box-shadow: var(--shadow-lg);
-            text-align: center;
+        .hero-piece img { width: 100%; height: auto; }
+
+        .hero-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.65rem 0.45rem 0;
+            font-size: 0.87rem;
+            color: var(--terracotta-dark);
         }
 
-        .signature-mark {
-            width: 70px;
-            height: 1px;
-            margin: 0 auto 1.6rem;
-            background: var(--gold);
-        }
-
-        .signature-card blockquote {
-            margin: 0;
-            font-family: "Cormorant Garamond", serif;
+        .hero-caption strong {
+            font: italic 1.65rem "Cormorant Garamond", Georgia, serif;
             color: var(--brown);
-            font-size: clamp(1.6rem, 3.3vw, 2.35rem);
-            font-style: italic;
-            line-height: 1.25;
         }
 
-        .signature-card p {
-            margin: 1.5rem 0 0;
-            color: var(--terracotta);
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-        }
+        .hero-piece:hover .hero-caption span { text-decoration: underline; }
 
         .trust-strip {
             border-block: 1px solid var(--line);
@@ -504,29 +494,42 @@
 
         .product-media {
             position: relative;
-            overflow: hidden;
+            display: block;
             aspect-ratio: 4 / 5;
-            background: var(--cream-dark);
+            flex: none;
+            background: var(--paper);
+            cursor: zoom-in;
+            outline-offset: -5px;
         }
 
-        .product-media::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(to top, rgba(44, 26, 17, 0.08), transparent 35%);
-        }
+        .product-card[data-category="bolsas"] .product-media { aspect-ratio: 1; }
 
         .product-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.65s cubic-bezier(.2,.7,.2,1);
+            display: block;
+            position: absolute;
+            inset: 0.6rem;
+            width: calc(100% - 1.2rem);
+            height: calc(100% - 1.2rem);
+            object-fit: contain;
         }
 
-        .product-card:hover .product-media img {
-            transform: scale(1.045);
+        .photo-dialog {
+            background: var(--paper);
+            border: 0;
+            max-width: 96vw;
+            max-height: 96vh;
+            max-height: 96dvh;
+            padding: 0.8rem;
+            color: var(--brown);
+            border-radius: var(--radius-sm);
         }
+
+        .photo-dialog::backdrop { background: rgba(28, 17, 13, 0.82); }
+        .photo-dialog img { width: auto; height: auto; margin: auto; max-height: 72vh; max-height: 72dvh; object-fit: contain; }
+        .photo-dialog form { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
+        .photo-dialog strong { font: 500 1.6rem/1.1 "Cormorant Garamond", Georgia, serif; }
+        .photo-dialog .button { min-height: 44px; padding: 0.5rem 0.8rem; }
+        body:has(.photo-dialog[open]) { overflow: hidden; }
 
         .product-content {
             flex: 1;
@@ -724,9 +727,9 @@
                 grid-template-columns: 1fr;
             }
 
-            .hero-signature {
-                min-height: auto;
-            }
+            .hero-grid { text-align: center; }
+            .hero-copy, .hero h1 { margin-inline: auto; }
+            .hero-actions { justify-content: center; }
 
             .catalog-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -757,21 +760,22 @@
                 font-size: 0.69rem;
             }
 
-            .hero {
-                padding-top: 3.7rem;
-            }
-
-            .hero h1 {
-                font-size: clamp(3.1rem, 16vw, 4.8rem);
-            }
-
-            .hero-actions .button {
-                width: 100%;
-            }
-
-            .signature-card {
-                border-radius: 120px 120px 12px 12px;
-            }
+            .hero { padding-top: 2rem; }
+            .hero h1 { font-size: clamp(2.4rem, 10.8vw, 3.8rem); margin-bottom: 1rem; }
+            .hero-copy { margin-bottom: 1.25rem; }
+            .hero h1, .product-content h3, .about h2, .contact-panel h2 { overflow-wrap: anywhere; }
+            .hero-actions { gap: 0.5rem; }
+            .hero-actions .button { padding-inline: 0.8rem; font-size: 0.7rem; }
+            .hero-grid { gap: 1.5rem; }
+            .header-inner { gap: 0.4rem; }
+            .brand-name { font-size: clamp(1.22rem, 5.85vw, 1.65rem); }
+            .brand-tagline { font-size: 0.53rem; }
+            .header-cta { padding-inline: 0.55rem; }
+            .section { padding: 2.6rem 0; }
+            .section-heading h2, .contact-panel h2, .about h2 { font-size: clamp(2rem, 9vw, 3.4rem); }
+            .section-heading { margin-bottom: 1.25rem; }
+            .product-content { padding: 1rem; }
+            .product-cta { padding-inline: 0.5rem; font-size: 0.73rem; }
 
             .trust-grid {
                 grid-template-columns: 1fr;
@@ -792,17 +796,8 @@
                 margin-inline: auto;
             }
 
-            .filter-bar {
-                justify-content: flex-start;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                padding: 0.2rem 0 0.75rem;
-                scrollbar-width: thin;
-            }
-
-            .filter-button {
-                flex: 0 0 auto;
-            }
+            .filter-bar { gap: 0.45rem; }
+            .filter-button { padding: 0.45rem 0.75rem; font-size: 0.7rem; letter-spacing: 0.04em; }
 
             .contact-actions,
             .contact-actions .button {
@@ -883,16 +878,17 @@
         <section class="hero" id="inicio">
             <div class="container hero-grid">
                 <div>
-                    <p class="eyebrow">Crochê artesanal contemporâneo</p>
-                    <h1>Peças que transformam fios em <em>afeto.</em></h1>
+                    <p class="eyebrow">Ateliê Cris Vidal</p>
+                    <h1>Crochê feito à mão, <em>ponto por ponto.</em></h1>
                     <p class="hero-copy">
-                        Bolsas, acessórios e itens para a casa criados manualmente,
-                        com cuidado nos detalhes, identidade autoral e elegância atemporal.
+                        Conheça as bolsas, os acessórios e as peças de mesa posta da Cris.
+                        Escolha um modelo e converse com ela sobre cores, medidas e encomendas.
+
                     </p>
 
                     <div class="hero-actions">
                         <a class="button button-dark" href="#catalogo">
-                            Conhecer a coleção
+                            Ver coleção
                             <span aria-hidden="true">↓</span>
                         </a>
                         <a
@@ -905,15 +901,13 @@
                     </div>
                 </div>
 
-                <div class="hero-signature" aria-label="Manifesto da marca">
-                    <div class="signature-card">
-                        <div class="signature-mark" aria-hidden="true"></div>
-                        <blockquote>
-                            “Cada ponto carrega uma história.”
-                        </blockquote>
-                        <p>Cris Vidal Crochê</p>
-                    </div>
-                </div>
+                <a class="hero-piece" href="#celeste" aria-label="Ver a bolsa Celeste no catálogo">
+                    <img src="./colecao/celeste.webp" width="1536" height="1536"
+                        alt="Bolsa Celeste em crochê azul com aba arredondada e alça caramelo"
+                        fetchpriority="high" decoding="async" />
+                    <span class="hero-caption"><strong>Celeste</strong><span>Ver no catálogo ↓</span></span>
+                </a>
+
             </div>
         </section>
 
@@ -938,16 +932,18 @@
             <div class="container">
                 <div class="section-heading">
                     <p class="eyebrow">Coleção Cris Vidal</p>
-                    <h2>Escolha a peça que combina com você.</h2>
+                    <h2>A coleção</h2>
                     <p>
-                        Explore as categorias e fale diretamente com a Cris para consultar
-                        disponibilidade, personalização e prazo.
+                        Toque em uma foto para ampliá-la. Consulte a Cris pelo WhatsApp para saber o preço, a disponibilidade e o prazo de cada peça.
                     </p>
                 </div>
 
                 <div class="filter-bar" role="group" aria-label="Filtrar produtos por categoria">
                     <button class="filter-button" type="button" data-filter="todas" aria-pressed="true">
                         Coleção completa
+                    </button>
+                    <button class="filter-button" type="button" data-filter="instagram" aria-pressed="false">
+                        Do Instagram
                     </button>
                     <button class="filter-button" type="button" data-filter="bolsas" aria-pressed="false">
                         Bolsas
@@ -961,20 +957,146 @@
                 </div>
 
                 <p class="results-status" id="results-status" role="status" aria-live="polite">
-                    Exibindo 16 peças.
+                    Exibindo 23 peças.
                 </p>
 
                 <div class="catalog-grid" id="catalog-grid">
-                    
+            <article class="product-card" id="celeste" data-category="bolsas" data-campaign>
+                <a class="product-media" href="./colecao/celeste.webp" aria-label="Ampliar foto de Celeste">
+                    <img src="./colecao/celeste.webp" alt="Bolsa Celeste de crochê azul com alça e aba arredondada em tom caramelo e fecho dourado." width="1536" height="1536"
+                        loading="lazy" decoding="async" />
+                </a>
+                <div class="product-content">
+                    <div>
+                        <p class="product-tag">Coleção do Instagram</p>
+                        <h3>Celeste</h3>
+                        <p class="product-note">O azul do crochê contrasta com a alça e a aba arredondada em tom caramelo.</p>
+                    </div>
+                    <a class="button button-dark product-cta"
+                        href="https://api.whatsapp.com/send/?phone=5513991807579&amp;text=Ol%C3%A1%2C%20Cris%21%20Vi%20o%20modelo%20Celeste%20no%20seu%20site.%20Pode%20me%20informar%20o%20pre%C3%A7o%2C%20as%20medidas%20e%20a%20disponibilidade%3F"
+                        aria-label="Consultar Celeste pelo WhatsApp">
+                        Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+            <article class="product-card" id="clutch-rubi" data-category="bolsas" data-campaign>
+                <a class="product-media" href="./colecao/clutch-rubi.webp" aria-label="Ampliar foto de Clutch Rubi">
+                    <img src="./colecao/clutch-rubi.webp" alt="Clutch Rubi em crochê vermelho com alça de corrente escura, sobre uma base de pedra clara." width="1229" height="1536"
+                        loading="lazy" decoding="async" />
+                </a>
+                <div class="product-content">
+                    <div>
+                        <p class="product-tag">Coleção do Instagram</p>
+                        <h3>Clutch Rubi</h3>
+                        <p class="product-note">Crochê vermelho, alça de corrente escura e um arco de pontos sobre a aba.</p>
+                    </div>
+                    <a class="button button-dark product-cta"
+                        href="https://api.whatsapp.com/send/?phone=5513991807579&amp;text=Ol%C3%A1%2C%20Cris%21%20Vi%20o%20modelo%20Clutch%20Rubi%20no%20seu%20site.%20Pode%20me%20informar%20o%20pre%C3%A7o%2C%20as%20medidas%20e%20a%20disponibilidade%3F"
+                        aria-label="Consultar Clutch Rubi pelo WhatsApp">
+                        Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+            <article class="product-card" id="hobo-ameixa" data-category="bolsas" data-campaign>
+                <a class="product-media" href="./colecao/hobo-ameixa.webp" aria-label="Ampliar foto de Hobo Ameixa">
+                    <img src="./colecao/hobo-ameixa.webp" alt="Bolsa Hobo Ameixa mesclada em tons de roxo e rosa escuro, com alça de crochê integrada e aba preta." width="1536" height="1536"
+                        loading="lazy" decoding="async" />
+                </a>
+                <div class="product-content">
+                    <div>
+                        <p class="product-tag">Coleção do Instagram</p>
+                        <h3>Hobo Ameixa</h3>
+                        <p class="product-note">O crochê mesclado em tons de ameixa continua da base até a alça.</p>
+                    </div>
+                    <a class="button button-dark product-cta"
+                        href="https://api.whatsapp.com/send/?phone=5513991807579&amp;text=Ol%C3%A1%2C%20Cris%21%20Vi%20o%20modelo%20Hobo%20Ameixa%20no%20seu%20site.%20Pode%20me%20informar%20o%20pre%C3%A7o%2C%20as%20medidas%20e%20a%20disponibilidade%3F"
+                        aria-label="Consultar Hobo Ameixa pelo WhatsApp">
+                        Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+            <article class="product-card" id="gray" data-category="bolsas" data-campaign>
+                <a class="product-media" href="./colecao/gray.webp" aria-label="Ampliar foto de Gray">
+                    <img src="./colecao/gray.webp" alt="Bolsa Gray de crochê cinza com faixas de pontos diagonais, alça preta e fecho dourado." width="1536" height="1536"
+                        loading="lazy" decoding="async" />
+                </a>
+                <div class="product-content">
+                    <div>
+                        <p class="product-tag">Coleção do Instagram</p>
+                        <h3>Gray</h3>
+                        <p class="product-note">O relevo dos pontos diagonais destaca o cinza. A alça preta acompanha o fecho dourado.</p>
+                    </div>
+                    <a class="button button-dark product-cta"
+                        href="https://api.whatsapp.com/send/?phone=5513991807579&amp;text=Ol%C3%A1%2C%20Cris%21%20Vi%20o%20modelo%20Gray%20no%20seu%20site.%20Pode%20me%20informar%20o%20pre%C3%A7o%2C%20as%20medidas%20e%20a%20disponibilidade%3F"
+                        aria-label="Consultar Gray pelo WhatsApp">
+                        Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+            <article class="product-card" id="tote" data-category="bolsas" data-campaign>
+                <a class="product-media" href="./colecao/tote.webp" aria-label="Ampliar foto de Tote">
+                    <img src="./colecao/tote.webp" alt="Bolsa Tote em crochê marrom, com duas alças em tom caramelo e aba frontal com botão." width="1536" height="1536"
+                        loading="lazy" decoding="async" />
+                </a>
+                <div class="product-content">
+                    <div>
+                        <p class="product-tag">Coleção do Instagram</p>
+                        <h3>Tote</h3>
+                        <p class="product-note">Duas alças e uma aba em tom caramelo sobre o crochê marrom.</p>
+                    </div>
+                    <a class="button button-dark product-cta"
+                        href="https://api.whatsapp.com/send/?phone=5513991807579&amp;text=Ol%C3%A1%2C%20Cris%21%20Vi%20o%20modelo%20Tote%20no%20seu%20site.%20Pode%20me%20informar%20o%20pre%C3%A7o%2C%20as%20medidas%20e%20a%20disponibilidade%3F"
+                        aria-label="Consultar Tote pelo WhatsApp">
+                        Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+            <article class="product-card" id="solis" data-category="bolsas" data-campaign>
+                <a class="product-media" href="./colecao/solis.webp" aria-label="Ampliar foto de Solis">
+                    <img src="./colecao/solis.webp" alt="Bolsa Solis de crochê em tons de mostarda e marrom, com botão redondo escuro e alça fina." width="1536" height="1024"
+                        loading="lazy" decoding="async" />
+                </a>
+                <div class="product-content">
+                    <div>
+                        <p class="product-tag">Coleção do Instagram</p>
+                        <h3>Solis</h3>
+                        <p class="product-note">Faixas em tons de mostarda e marrom, com alça fina e botão redondo.</p>
+                    </div>
+                    <a class="button button-dark product-cta"
+                        href="https://api.whatsapp.com/send/?phone=5513991807579&amp;text=Ol%C3%A1%2C%20Cris%21%20Vi%20o%20modelo%20Solis%20no%20seu%20site.%20Pode%20me%20informar%20o%20pre%C3%A7o%2C%20as%20medidas%20e%20a%20disponibilidade%3F"
+                        aria-label="Consultar Solis pelo WhatsApp">
+                        Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+            <article class="product-card" id="passeio" data-category="bolsas" data-campaign>
+                <a class="product-media" href="./colecao/passeio.webp" aria-label="Ampliar foto de Passeio">
+                    <img src="./colecao/passeio.webp" alt="Bolsa Passeio em crochê vermelho com tira preta central, alça preta ajustável e ferragens prateadas." width="1536" height="1048"
+                        loading="lazy" decoding="async" />
+                </a>
+                <div class="product-content">
+                    <div>
+                        <p class="product-tag">Coleção do Instagram</p>
+                        <h3>Passeio</h3>
+                        <p class="product-note">Crochê vermelho com tira central preta, alça ajustável e ferragens prateadas.</p>
+                    </div>
+                    <a class="button button-dark product-cta"
+                        href="https://api.whatsapp.com/send/?phone=5513991807579&amp;text=Ol%C3%A1%2C%20Cris%21%20Vi%20o%20modelo%20Passeio%20no%20seu%20site.%20Pode%20me%20informar%20o%20pre%C3%A7o%2C%20as%20medidas%20e%20a%20disponibilidade%3F"
+                        aria-label="Consultar Passeio pelo WhatsApp">
+                        Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Anna.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Anna">
                     <img
                         src="./Bolsa%20Anna.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Anna.jpeg"
                         alt="Bolsa Anna artesanal em crochê"
-                        loading="eager"
-                        decoding="async" fetchpriority="high"
+                        loading="lazy"
+                        decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -992,14 +1114,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Duda.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Duda">
                     <img
                         src="./Bolsa%20Duda.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Duda.jpeg"
                         alt="Bolsa Duda artesanal em crochê"
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1017,14 +1139,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Duda%20-%20cinza.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Duda — Cinza">
                     <img
                         src="./Bolsa%20Duda%20-%20cinza.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Duda%20-%20cinza.jpeg"
                         alt="Bolsa Duda cinza artesanal em crochê"
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1042,14 +1164,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20J%C3%B4.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Jô">
                     <img
                         src="./Bolsa%20J%C3%B4.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20J%C3%B4.jpeg"
                         alt="Bolsa Jô artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1067,14 +1189,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20J%C3%B4%201.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Jô — Variante">
                     <img
                         src="./Bolsa%20J%C3%B4%201.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20J%C3%B4%201.jpeg"
                         alt="Variação da Bolsa Jô artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1092,14 +1214,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Neblina.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Neblina">
                     <img
                         src="./Bolsa%20Neblina.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Neblina.jpeg"
                         alt="Bolsa Neblina artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1117,14 +1239,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Neblina%20e%20porta%20%C3%B3culos%20Madona.jpeg?v=20260719" aria-label="Ampliar foto de Duo Neblina + Madona">
                     <img
                         src="./Bolsa%20Neblina%20e%20porta%20%C3%B3culos%20Madona.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Neblina%20e%20porta%20%C3%B3culos%20Madona.jpeg"
                         alt="Conjunto Bolsa Neblina e porta-óculos Madona em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Conjunto especial</p>
@@ -1142,14 +1264,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Oliva.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Oliva">
                     <img
                         src="./Bolsa%20Oliva.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Oliva.jpeg"
                         alt="Bolsa Oliva artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1167,14 +1289,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Outono.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Outono">
                     <img
                         src="./Bolsa%20Outono.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Outono.jpeg"
                         alt="Bolsa Outono artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1192,14 +1314,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Rubi.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Rubi">
                     <img
                         src="./Bolsa%20Rubi.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Rubi.jpeg"
                         alt="Bolsa Rubi artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1217,14 +1339,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Rubi%20e%20Solaris.jpeg?v=20260719" aria-label="Ampliar foto de Rubi e Solaris">
                     <img
                         src="./Bolsa%20Rubi%20e%20Solaris.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Rubi%20e%20Solaris.jpeg"
                         alt="Bolsas Rubi e Solaris artesanais em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1242,14 +1364,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="bolsas">
-                <div class="product-media">
+                <a class="product-media" href="./Bolsa%20Terra%20e%20Mar%201.jpeg?v=20260719" aria-label="Ampliar foto de Bolsa Terra e Mar">
                     <img
                         src="./Bolsa%20Terra%20e%20Mar%201.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Bolsa%20Terra%20e%20Mar%201.jpeg"
                         alt="Bolsa Terra e Mar artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Design exclusivo</p>
@@ -1267,14 +1389,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="porta-copos">
-                <div class="product-media">
+                <a class="product-media" href="./Porta%20Copos%20Ess%C3%AAncia.jpeg?v=20260719" aria-label="Ampliar foto de Linha Essência">
                     <img
                         src="./Porta%20Copos%20Ess%C3%AAncia.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Porta%20Copos%20Ess%C3%AAncia.jpeg"
                         alt="Porta-copos Linha Essência em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Aconchego para o lar</p>
@@ -1292,14 +1414,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="mesa-posta">
-                <div class="product-media">
+                <a class="product-media" href="./Sousplat%20Perola.jpeg?v=20260719" aria-label="Ampliar foto de Sousplat Pérola">
                     <img
                         src="./Sousplat%20Perola.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Sousplat%20Perola.jpeg"
                         alt="Sousplat Pérola artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Mesa posta elegante</p>
@@ -1317,14 +1439,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="mesa-posta">
-                <div class="product-media">
+                <a class="product-media" href="./Sousplat%20Perola%201.jpeg?v=20260719" aria-label="Ampliar foto de Sousplat Pérola — Opção 1">
                     <img
                         src="./Sousplat%20Perola%201.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Sousplat%20Perola%201.jpeg"
                         alt="Variação do Sousplat Pérola artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Mesa posta elegante</p>
@@ -1342,14 +1464,14 @@
                 </div>
             </article>
             <article class="product-card" data-category="mesa-posta">
-                <div class="product-media">
+                <a class="product-media" href="./Suporte%20para%20Ta%C3%A7a%20-%20Ani.jpeg?v=20260719" aria-label="Ampliar foto de Suporte para Taça Ani">
                     <img
                         src="./Suporte%20para%20Ta%C3%A7a%20-%20Ani.jpeg?v=20260719" data-fallback="https://raw.githubusercontent.com/danterenato-commits/crisvidalcrochet/main/Suporte%20para%20Ta%C3%A7a%20-%20Ani.jpeg"
                         alt="Suporte para Taça Ani artesanal em crochê"
                         loading="lazy"
                         decoding="async"
                     />
-                </div>
+                </a>
                 <div class="product-content">
                     <div>
                         <p class="product-tag">Detalhes para receber</p>
@@ -1466,6 +1588,14 @@
         </div>
     </footer>
 
+    <dialog class="photo-dialog" aria-labelledby="photo-name">
+        <form method="dialog">
+            <strong id="photo-name"></strong>
+            <button type="submit" class="button button-dark" autofocus>Fechar</button>
+        </form>
+        <img alt="" />
+    </dialog>
+
     <script>
         (() => {
             "use strict";
@@ -1511,7 +1641,8 @@
                 cards.forEach((card) => {
                     const shouldShow =
                         category === "todas" ||
-                        card.dataset.category === category;
+                        card.dataset.category === category ||
+                        (category === "instagram" && card.hasAttribute("data-campaign"));
 
                     card.hidden = !shouldShow;
 
@@ -1531,8 +1662,38 @@
                     applyFilter(button.dataset.filter);
                 });
             });
+            function openProductLink() {
+                const target = document.getElementById(location.hash.slice(1));
+                if (target && target.matches(".product-card[hidden]")) {
+                    applyFilter("todas");
+                    target.scrollIntoView();
+                }
+            }
+
+            document.querySelector(".hero-piece").addEventListener("click", () => {
+                if (document.getElementById("celeste").hidden) applyFilter("todas");
+            });
+            window.addEventListener("hashchange", openProductLink);
+
+            const dialog = document.querySelector(".photo-dialog");
+            if (typeof dialog.showModal === "function") {
+                const preview = dialog.querySelector("img");
+                document.querySelectorAll("a.product-media").forEach((link) => {
+                    link.addEventListener("click", (event) => {
+                        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                        event.preventDefault();
+                        const photo = link.querySelector("img");
+                        preview.src = photo.currentSrc || photo.src;
+                        preview.alt = photo.alt;
+                        dialog.querySelector("strong").textContent = link.closest("article").querySelector("h3").textContent;
+                        dialog.showModal();
+                    });
+                });
+                dialog.addEventListener("click", (event) => {
+                    if (event.target === dialog) dialog.close();
+                });
+            }
         })();
     </script>
-    <!-- atualização Instagram 19-07-2026 -->
 </body>
 </html>
