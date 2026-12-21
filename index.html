@@ -855,7 +855,7 @@
 
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="#inicio" aria-label="Cris Vidal Crochê — página inicial">
+            <a class="brand" href="#catalogo" aria-label="Cris Vidal Crochê — página inicial">
                 <span class="brand-name">Cris Vidal Crochê</span>
                 <span class="brand-tagline">Arte feita com a mão</span>
             </a>
@@ -875,64 +875,11 @@
     </header>
 
     <main id="conteudo">
-        <section class="hero" id="inicio">
-            <div class="container hero-grid">
-                <div>
-                    <p class="eyebrow">Ateliê Cris Vidal</p>
-                    <h1>Crochê feito à mão, <em>ponto por ponto.</em></h1>
-                    <p class="hero-copy">
-                        Conheça as bolsas, os acessórios e as peças de mesa posta da Cris.
-                        Escolha um modelo e converse com ela sobre cores, medidas e encomendas.
-
-                    </p>
-
-                    <div class="hero-actions">
-                        <a class="button button-dark" href="#catalogo">
-                            Ver coleção
-                            <span aria-hidden="true">↓</span>
-                        </a>
-                        <a
-                            class="button button-outline"
-                            href="https://www.instagram.com/crisvidal.crochet/" data-external-action="instagram"
-                        >
-                            Ver Instagram
-                            <span aria-hidden="true">↗</span>
-                        </a>
-                    </div>
-                </div>
-
-                <a class="hero-piece" href="#clutch-rubi" aria-label="Ver a Clutch Rubi no catálogo">
-                    <img src="./colecao/clutch-rubi.webp" width="1122" height="1402"
-                        alt="Clutch Rubi em crochê vermelho com alça de corrente escura, sobre uma base de pedra clara"
-                        fetchpriority="high" decoding="async" />
-                    <span class="hero-caption"><strong>Clutch Rubi</strong><span>Ver no catálogo ↓</span></span>
-                </a>
-
-            </div>
-        </section>
-
-        <section class="trust-strip" aria-label="Diferenciais da marca">
-            <div class="container trust-grid">
-                <div class="trust-item">
-                    <strong>Feito à mão</strong>
-                    <span>Cuidado em cada detalhe</span>
-                </div>
-                <div class="trust-item">
-                    <strong>Design autoral</strong>
-                    <span>Peças com identidade</span>
-                </div>
-                <div class="trust-item">
-                    <strong>Atendimento direto</strong>
-                    <span>Conversa pelo WhatsApp</span>
-                </div>
-            </div>
-        </section>
-
         <section class="section" id="catalogo">
             <div class="container">
                 <div class="section-heading">
                     <p class="eyebrow">Coleção Cris Vidal</p>
-                    <h2>A coleção</h2>
+                    <h1>A coleção</h1>
                     <p>
                         Toque em uma foto para ampliá-la. Consulte a Cris pelo WhatsApp para saber o preço, a disponibilidade e o prazo de cada peça.
                     </p>
@@ -1645,9 +1592,6 @@
                 }
             }
 
-            document.querySelector(".hero-piece").addEventListener("click", () => {
-                if (document.getElementById("clutch-rubi").hidden) applyFilter("todas");
-            });
             window.addEventListener("hashchange", openProductLink);
 
             const dialog = document.querySelector(".photo-dialog");
